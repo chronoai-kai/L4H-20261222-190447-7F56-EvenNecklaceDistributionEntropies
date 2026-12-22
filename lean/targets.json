@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1395cc9f2fcebbf9f2369c5569afcacdade0ab149f59927778a3cf70a5492932",
-      "source": {
-        "revision": "ccfe4452c687cd0e8e5fa12d625950e53d407184",
-        "path": "README.md",
-        "sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670",
-        "authors": [
-          "Laszlo Csirmaz",
-          "Elod P. Csirmaz"
-        ],
-        "locator": "Page 25, Section 8, second paragraph, last two sentences, uniform marginals and entropies of the necklace distribution",
-        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz derive these values in Section 3 of the selected edition from the description of the necklace distribution as the uniform choice of an edge of a cycle whose length is twice the size, and recall them in Section 8 and in formula (17)."
-      },
       "reading": {
         "en": {
           "statement": "For every even $n\\ge 4$, under the $n$-necklace distribution each of $a$ and $b$ is uniform on its $n$ values, the pair $(a,b)$ is uniform on its $2n$ values of positive probability, and $H(a)=H(b)=\\log n$ and $H(ab)=\\log(2n)$.",
@@ -36,7 +23,44 @@
           "title": "偶数项链分布的熵",
           "value": "证明将确认第 8 节公式 (17)、(21) 以及猜想值所依赖的主变量对的熵。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest case is size four, the law of Figure 2, with entropies the logarithm of four and the logarithm of eight. Size two, where the two coordinates are independent, is excluded as in the edition.",
+        "correspondence": {
+          "conclusion": "Each row and each column of the necklace law sums to one over the size, the pairs of positive mass number twice the size, the entropy of each coordinate is the logarithm of the size and the entropy of the pair is the logarithm of twice the size.",
+          "correspondence": "The row and column sums are the marginal probabilities of the two coordinates, equal to one over the size, which is the uniformity of each coordinate. The pairs of positive mass number twice the size, and the law is constant on them by definition, which is the uniformity of the pair on its support. The three entropies are those of the first coordinate, the second coordinate and the pair, computed by entropyOfMap with the two projections and the identity.",
+          "definitions": "entropyOfMap gives the Shannon entropy in natural logarithm units of the image of a law under a map, summing negMulLog over the masses of the fibres, and necklaceLaw gives mass one over twice the size to each pair of residues whose second entry equals the first or its successor modulo the size, and mass zero to the other pairs.",
+          "hypotheses": "The necklace size is even and at least four.",
+          "reviewer": "site-review-5e45idji0KelwI2uumXeBKarRHCPj-iHaZz05f6nvtc",
+          "scope": "Every even necklace size from four on, as stated in the second paragraph of Section 8.",
+          "source_statement": "Page 25, Section 8, second paragraph, last two sentences, uniform marginals and entropies of the necklace distribution: H(a) = H(b) = log n, and H(ab) = log(2n)"
+        },
+        "dependencies": "Mathlib with file-scope definitions entropyOfMap and necklaceLaw, written out in the target file.",
+        "domains": "The size is a natural number, even and at least four, and both coordinates range over the residues modulo the size.",
+        "evidence": {
+          "audit_sha256": "e2bdf42060f36a86162be991f69cad3172c67845164bc0899a613a5e9de49a67",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3572529924366c2536da35990d3d12c47dbd9daef5013cca41b635e75c45162"
+        },
+        "nonvacuity": "The hypotheses hold for every even size from four on, and the conclusion fixes specific values: for size four the uniform law on all sixteen pairs has the same marginal entropies but pair entropy the logarithm of sixteen, so the pair entropy is not determined by the marginals.",
+        "preparer": "site-publication-ccfe4452c687cd0e8e5fa12d625950e53d407184",
+        "reviewer": "site-review-5e45idji0KelwI2uumXeBKarRHCPj-iHaZz05f6nvtc",
+        "source_sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670",
+        "target_digest": "1395cc9f2fcebbf9f2369c5569afcacdade0ab149f59927778a3cf70a5492932"
+      },
+      "source": {
+        "authors": [
+          "Laszlo Csirmaz",
+          "Elod P. Csirmaz"
+        ],
+        "locator": "Page 25, Section 8, second paragraph, last two sentences, uniform marginals and entropies of the necklace distribution",
+        "path": "README.md",
+        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz derive these values in Section 3 of the selected edition from the description of the necklace distribution as the uniform choice of an edge of a cycle whose length is twice the size, and recall them in Section 8 and in formula (17).",
+        "revision": "ccfe4452c687cd0e8e5fa12d625950e53d407184",
+        "sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670"
+      },
+      "state": "ready",
+      "target_digest": "1395cc9f2fcebbf9f2369c5569afcacdade0ab149f59927778a3cf70a5492932"
     }
   }
 }
