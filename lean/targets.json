@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-190447-7F56-EvenNecklaceDistributionEntropies",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1395cc9f2fcebbf9f2369c5569afcacdade0ab149f59927778a3cf70a5492932",
+      "source": {
+        "revision": "ccfe4452c687cd0e8e5fa12d625950e53d407184",
+        "path": "README.md",
+        "sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670",
+        "authors": [
+          "Laszlo Csirmaz",
+          "Elod P. Csirmaz"
+        ],
+        "locator": "Page 25, Section 8, second paragraph, last two sentences, uniform marginals and entropies of the necklace distribution",
+        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz derive these values in Section 3 of the selected edition from the description of the necklace distribution as the uniform choice of an edge of a cycle whose length is twice the size, and recall them in Section 8 and in formula (17)."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every even $n\\ge 4$, under the $n$-necklace distribution each of $a$ and $b$ is uniform on its $n$ values, the pair $(a,b)$ is uniform on its $2n$ values of positive probability, and $H(a)=H(b)=\\log n$ and $H(ab)=\\log(2n)$.",
+          "title": "Entropies of the even necklace distributions",
+          "value": "A proof certifies the entropies of the primary pair on which formulas (17) and (21) and the conjectured value of Section 8 rest."
+        },
+        "zh": {
+          "statement": "对每个偶数 $n\\ge 4$，在 $n$-项链分布下 $a$ 与 $b$ 各自在其 $n$ 个取值上均匀分布，$(a,b)$ 在其 $2n$ 个正概率取值上均匀分布，并且 $H(a)=H(b)=\\log n$，$H(ab)=\\log(2n)$。",
+          "title": "偶数项链分布的熵",
+          "value": "证明将确认第 8 节公式 (17)、(21) 以及猜想值所依赖的主变量对的熵。"
+        }
+      }
+    }
+  }
 }
