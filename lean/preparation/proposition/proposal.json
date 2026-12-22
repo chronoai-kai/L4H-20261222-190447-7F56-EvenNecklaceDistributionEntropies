@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "H(a) = H(b) = log n, and H(ab) = log(2n)",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → Even n →\n    (∀ a : Fin n, ∑ b : Fin n, necklaceLaw n (a, b) = 1 / (n : ℝ)) ∧\n    (∀ b : Fin n, ∑ a : Fin n, necklaceLaw n (a, b) = 1 / (n : ℝ)) ∧\n    (Finset.univ.filter (fun x : Fin n × Fin n => 0 < necklaceLaw n x)).card = 2 * n ∧\n    entropyOfMap (necklaceLaw n) (fun x => x.1) = Real.log n ∧\n    entropyOfMap (necklaceLaw n) (fun x => x.2) = Real.log n ∧\n    entropyOfMap (necklaceLaw n) (fun x => x) = Real.log (2 * n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ccfe4452c687cd0e8e5fa12d625950e53d407184",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for every even size from four on giving the row and column sums of the necklace law, the number of pairs of positive mass and the three entropies in natural logarithm units.",
+      "credit": "Laszlo Csirmaz and Elod P. Csirmaz derive these values in Section 3 of the selected edition from the description of the necklace distribution as the uniform choice of an edge of a cycle whose length is twice the size, and recall them in Section 8 and in formula (17).",
+      "motivation": "A proof certifies the entropies of the primary pair on which formulas (17) and (21) and the conjectured value of Section 8 rest.",
+      "statement": "For every even $n\\ge 4$, under the $n$-necklace distribution each of $a$ and $b$ is uniform on its $n$ values, the pair $(a,b)$ is uniform on its $2n$ values of positive probability, and $H(a)=H(b)=\\log n$ and $H(ab)=\\log(2n)$.",
+      "title": "Entropies of the even necklace distributions"
+    },
+    "zh": {
+      "contribution": "Lean 陈述对从四起的每个偶数大小，给出项链分布的行和与列和、正质量的数对个数以及自然对数单位下的三个熵。",
+      "credit": "Laszlo Csirmaz 与 Elod P. Csirmaz 在所选版本第 3 节中，把项链分布描述为在长度为项链大小两倍的圈上均匀选取一条边，由此推出这些值，并在第 8 节与公式 (17) 中再次引用。",
+      "motivation": "证明将确认第 8 节公式 (17)、(21) 以及猜想值所依赖的主变量对的熵。",
+      "statement": "对每个偶数 $n\\ge 4$，在 $n$-项链分布下 $a$ 与 $b$ 各自在其 $n$ 个取值上均匀分布，$(a,b)$ 在其 $2n$ 个正概率取值上均匀分布，并且 $H(a)=H(b)=\\log n$，$H(ab)=\\log(2n)$。",
+      "title": "偶数项链分布的熵"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-190447-7F56-EvenNecklaceDistributionEntropies",
+  "review_scope": {
+    "boundary_cases": "The smallest case is size four, the law of Figure 2, with entropies the logarithm of four and the logarithm of eight. Size two, where the two coordinates are independent, is excluded as in the edition.",
+    "correspondence": {
+      "conclusion": "Each row and each column of the necklace law sums to one over the size, the pairs of positive mass number twice the size, the entropy of each coordinate is the logarithm of the size and the entropy of the pair is the logarithm of twice the size.",
+      "correspondence": "The row and column sums are the marginal probabilities of the two coordinates, equal to one over the size, which is the uniformity of each coordinate. The pairs of positive mass number twice the size, and the law is constant on them by definition, which is the uniformity of the pair on its support. The three entropies are those of the first coordinate, the second coordinate and the pair, computed by entropyOfMap with the two projections and the identity.",
+      "definitions": "entropyOfMap gives the Shannon entropy in natural logarithm units of the image of a law under a map, summing negMulLog over the masses of the fibres, and necklaceLaw gives mass one over twice the size to each pair of residues whose second entry equals the first or its successor modulo the size, and mass zero to the other pairs.",
+      "hypotheses": "The necklace size is even and at least four.",
+      "reviewer": "site-review-5e45idji0KelwI2uumXeBKarRHCPj-iHaZz05f6nvtc",
+      "scope": "Every even necklace size from four on, as stated in the second paragraph of Section 8.",
+      "source_statement": "Page 25, Section 8, second paragraph, last two sentences, uniform marginals and entropies of the necklace distribution: H(a) = H(b) = log n, and H(ab) = log(2n)"
+    },
+    "dependencies": "Mathlib with file-scope definitions entropyOfMap and necklaceLaw, written out in the target file.",
+    "domains": "The size is a natural number, even and at least four, and both coordinates range over the residues modulo the size.",
+    "nonvacuity": "The hypotheses hold for every even size from four on, and the conclusion fixes specific values: for size four the uniform law on all sixteen pairs has the same marginal entropies but pair entropy the logarithm of sixteen, so the pair entropy is not determined by the marginals.",
+    "preparer": "site-publication-ccfe4452c687cd0e8e5fa12d625950e53d407184",
+    "reviewer": "site-review-5e45idji0KelwI2uumXeBKarRHCPj-iHaZz05f6nvtc",
+    "source_sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670",
+    "target_digest": "1395cc9f2fcebbf9f2369c5569afcacdade0ab149f59927778a3cf70a5492932"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laszlo Csirmaz",
+      "Elod P. Csirmaz"
+    ],
+    "locator": "Page 25, Section 8, second paragraph, last two sentences, uniform marginals and entropies of the necklace distribution",
+    "path": "README.md",
+    "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz derive these values in Section 3 of the selected edition from the description of the necklace distribution as the uniform choice of an edge of a cycle whose length is twice the size, and recall them in Section 8 and in formula (17).",
+    "revision": "ccfe4452c687cd0e8e5fa12d625950e53d407184",
+    "sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670"
+  },
+  "source_digest": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670",
+  "sources": {
+    "README.md": {
+      "sha256": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Shannon entropy in nats of the image of a finite mass function `p` on `Ω` under a map `f`:\nthe sum over the values `y` of `negMulLog` of the total mass of the fibre of `y`, so that\n`negMulLog 0 = 0` as in the convention of Section 2 of the edition. -/\nnoncomputable def entropyOfMap {Ω β : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    (p : Ω → ℝ) (f : Ω → β) : ℝ :=\n  ∑ y : β, Real.negMulLog (∑ ω ∈ Finset.univ.filter (fun ω => f ω = y), p ω)\n\n/-- The `n`-necklace law of Section 3 and Section 8 of the edition: the pair `(a, b)` takes values\nin `Fin n`, with mass `1 / (2 n)` when `b = a` or `b = a + 1` modulo `n`, and mass zero otherwise. -/\nnoncomputable def necklaceLaw (n : ℕ) (x : Fin n × Fin n) : ℝ :=\n  if x.2.val = x.1.val ∨ x.2.val = (x.1.val + 1) % n then 1 / (2 * (n : ℝ)) else 0\n\n/-- Section 8 of the edition, second paragraph: for every even `n ≥ 4`, under the `n`-necklace law\nboth `a` and `b` are uniform on `n` values, the pair `(a, b)` is uniform on its `2 n` values of\npositive mass, `H(a) = H(b) = log n` and `H(a b) = log (2 n)` in nats. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → Even n →\n    (∀ a : Fin n, ∑ b : Fin n, necklaceLaw n (a, b) = 1 / (n : ℝ)) ∧\n    (∀ b : Fin n, ∑ a : Fin n, necklaceLaw n (a, b) = 1 / (n : ℝ)) ∧\n    (Finset.univ.filter (fun x : Fin n × Fin n => 0 < necklaceLaw n x)).card = 2 * n ∧\n    entropyOfMap (necklaceLaw n) (fun x => x.1) = Real.log n ∧\n    entropyOfMap (necklaceLaw n) (fun x => x.2) = Real.log n ∧\n    entropyOfMap (necklaceLaw n) (fun x => x) = Real.log (2 * n)\n",
+    "state": "preparing",
+    "target_digest": "1395cc9f2fcebbf9f2369c5569afcacdade0ab149f59927778a3cf70a5492932"
+  },
+  "target_id": "proposition"
+}

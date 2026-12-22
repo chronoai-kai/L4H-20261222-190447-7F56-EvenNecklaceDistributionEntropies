@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest permitted necklace size is four, where the eight positive cells have mass one eighth and each row and column has mass one quarter. Zero off-support masses contribute zero entropy.",
+      "clause": "source-claim",
+      "conclusion": "Each row and column sums to the reciprocal of the necklace size. There are exactly 2n positive cells, all with the same mass. The two marginal entropies are therefore the logarithm of the necklace size and the joint entropy is the logarithm of twice that size. These are the six conclusions of the Lean conjunction.",
+      "definitions": "The finite pair law gives mass equal to the reciprocal of twice the necklace size at the two distinct successors and zero on the other coordinates. entropyOfMap sums the fibre mass and applies the function negative x log x.",
+      "dependencies": "The exact submitted target was independently compiled with Lean 4.35.0, trust zero and warnings as errors, at pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The publication Lean bytes and both assigned digests match.",
+      "hypotheses": "At n at least four, each row has the two different columns given by its own label and its cyclic successor, and each column has the two different rows given by its own label and its cyclic predecessor. Their individual masses are the reciprocal of twice the necklace size.",
+      "nonvacuity": "The exact support enumeration confirms the row and column counts for all even sizes examined in the independent auxiliary-family replay, including the minimal size. The direct two-neighbor count proves these facts uniformly for the required domain.",
+      "quantifiers": "Every even natural n at least four. Each row and column is quantified individually, with cardinality and three entropy conclusions.",
+      "scope_and_credit": "The named authors Laszlo Csirmaz and Elod P. Csirmaz match the original title page. The source roles, exact fixed PDF URL, English and Chinese title and source strings and the respective proof passages were independently checked. Section 3 pages 9 and 10 derives this from the uniform edges of a cycle. Page 25 recalls the distribution and explicitly states the three entropies.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3572529924366c2536da35990d3d12c47dbd9daef5013cca41b635e75c45162",
+  "repository": "lean4human/L4H-20261222-190447-7F56-EvenNecklaceDistributionEntropies",
+  "reviewer_operation": "site-review-5e45idji0KelwI2uumXeBKarRHCPj-iHaZz05f6nvtc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every even natural n at least four. Each row and column is quantified individually, with cardinality and three entropy conclusions. The finite pair law gives mass equal to the reciprocal of twice the necklace size at the two distinct successors and zero on the other coordinates. entropyOfMap sums the fibre mass and applies the function negative x log x. At n at least four, each row has the two different columns given by its own label and its cyclic successor, and each column has the two different rows given by its own label and its cyclic predecessor. Their individual masses are the reciprocal of twice the necklace size. Each row and column sums to the reciprocal of the necklace size. There are exactly 2n positive cells, all with the same mass. The two marginal entropies are therefore the logarithm of the necklace size and the joint entropy is the logarithm of twice that size. These are the six conclusions of the Lean conjunction. The smallest permitted necklace size is four, where the eight positive cells have mass one eighth and each row and column has mass one quarter. Zero off-support masses contribute zero entropy. The exact support enumeration confirms the row and column counts for all even sizes examined in the independent auxiliary-family replay, including the minimal size. The direct two-neighbor count proves these facts uniformly for the required domain. The exact submitted target was independently compiled with Lean 4.35.0, trust zero and warnings as errors, at pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The publication Lean bytes and both assigned digests match. The named authors Laszlo Csirmaz and Elod P. Csirmaz match the original title page. The source roles, exact fixed PDF URL, English and Chinese title and source strings and the respective proof passages were independently checked. Section 3 pages 9 and 10 derives this from the uniform edges of a cycle. Page 25 recalls the distribution and explicitly states the three entropies.",
+  "source_digest": "d7ca1559b6e41dd3547cd7ba49719164fe4354e668c86981fdfdbdfe39d4f670",
+  "target_id": "proposition"
+}
